@@ -1,25 +1,30 @@
 ## `quakecel`
 
-[![Made with Elide](https://img.shields.io/badge/made%20with-elide.dev-8b5cf6)](https://elide.dev)
-[![CI](https://github.com/elide-samples/polyglot-explorer/actions/workflows/on.push.yml/badge.svg)](https://github.com/elide-samples/polyglot-explorer/actions/workflows/on.push.yml)
-[![Elide 1.6.4](https://img.shields.io/badge/Elide-1.6.4-8b5cf6)](mise.toml)
-[![TypeScript + Python](https://img.shields.io/badge/languages-TypeScript%20%2B%20Python%203.13-3178c6)](src)
+[![CI](https://github.com/elide-samples/quakecel/actions/workflows/on.push.yml/badge.svg)](https://github.com/elide-samples/quakecel/actions/workflows/on.push.yml)
+[![Codecov](https://codecov.io/gh/elide-samples/quakecel/graph/badge.svg)](https://codecov.io/gh/elide-samples/quakecel)
+[![TypeScript + Python](https://img.shields.io/badge/languages-TypeScript%20%2B%20Python-3178c6)](src)
 [![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue)](#license)
+[![Made with Elide](https://img.shields.io/badge/made%20with-elide.dev-8b5cf6)](https://elide.dev)
+[![Elide 1.6.4](https://img.shields.io/badge/Elide-1.6.4-8b5cf6)](mise.toml)
 
 Explore a year of earthquakes with filters you type as [CEL](https://cel.dev) expressions and statistics computed in
 Python. A TypeScript server and a Python module share one [Elide](https://elide.dev) process, and the project has
 no dependencies to install.
 
-- 🗄️ **CSV in, SQLite behind:** `elide:csv` streams the 29,000-event USGS catalog in batches into an in-memory
-  `elide:sqlite` database at startup.
-- 🔎 **Filters in CEL:** `elide:cel` compiles each filter once, type-checks it before it runs, and evaluates it against
-  every event. CEL has no side effects and evaluation is bounded, which makes it a safe language for user-written
-  rules.
-- 🐍 **Statistics in Python:** the server imports `src/analytics.py` directly. Python reads the JavaScript event
-  objects in place and fits the Gutenberg–Richter magnitude–frequency law with `statistics.linear_regression`.
-- 🚨 **Saved alerts in YAML:** `data/alerts.yaml`, read with `elide:yaml`, holds named CEL rules that are counted
-  within the current filter.
-- 🧪 **One coverage report:** `elide test --coverage` covers the TypeScript and the Python it calls.
+🗄️ **CSV in, SQLite behind:** `elide:csv` streams the 29,000-event USGS catalog in batches into an in-memory
+`elide:sqlite` database at startup.
+
+🔎 **Filters in CEL:** `elide:cel` compiles each filter once, type-checks it before it runs, and evaluates it against
+every event. CEL has no side effects and evaluation is bounded, which makes it a safe language for user-written rules.
+
+🐍 **Statistics in Python:** the server imports `src/analytics.py` directly. Python reads the JavaScript event objects
+in place and fits the Gutenberg–Richter magnitude–frequency law with `statistics.linear_regression`.
+
+🚨 **Saved alerts in YAML:** `data/alerts.yaml`, read with `elide:yaml`, holds named CEL rules that are counted within
+the current filter.
+
+🧪 **Tests and coverage across both languages:** `elide test` writes JUnit XML and one LCOV coverage report covering
+the TypeScript and the Python it calls; CI uploads both to Codecov.
 
 | What | Elide feature |
 | --- | --- |
