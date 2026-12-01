@@ -1,6 +1,6 @@
 amends "elide:project.pkl"
 
-name = "polyglot-explorer"
+name = "quakecel"
 description = "Explore earthquake data with CEL filters and Python statistics in one Elide process"
 
 entrypoint { "src/server.ts" }

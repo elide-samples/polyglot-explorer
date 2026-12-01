@@ -1,4 +1,4 @@
-## `polyglot-explorer`
+## `quakecel`
 
 Explore a year of earthquakes with filters you type as [CEL](https://cel.dev) expressions and statistics computed in
 Python. A TypeScript server and a Python module share one [Elide](https://elide.dev) process, and the project has
