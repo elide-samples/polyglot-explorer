@@ -7,7 +7,7 @@ entrypoint { "src/server.ts" }
 
 scripts {
   // --interop lets the TypeScript server import src/analytics.py; it has no manifest setting.
-  ["start"] = "elide --interop serve --port=${PORT:-8080} src/server.ts"
+  ["start"] = "elide --interop serve src/server.ts"
   ["fetch-data"] = "elide run scripts/fetch-data.ts"
   ["test-py"] = "elide python -m unittest discover -s tests"
 }

@@ -11,7 +11,7 @@ elide build                               # build the project
 elide test                                # run tests (node:test for JS/TS, JUnit for JVM)
 elide test --coverage --reporter=junit    # what CI runs
 elide run test-py                         # Python unittest suite (tests/test_analytics.py); CI runs it too
-elide run start                           # elide serve on PORT (default 8080), with --interop; TUI needs a terminal
+elide run start                           # elide serve, --interop; HOST/PORT (127.0.0.1:8080); TUI needs a terminal
 elide run fetch-data                      # refresh data/earthquakes.csv from USGS (network)
 ```
 
@@ -20,7 +20,9 @@ version is pinned in `mise.toml`; CI reads it from there.
 
 ## Project notes
 
-- `src/server.ts` is the entry. `src/stats.ts` loads `src/analytics.py` with a dynamic `import()`: Elide 1.6.4 parses
+- `src/server.ts` is the entry: it prints the banner and calls `Elide.serve` with `src/app.ts`'s `handle`, so it can
+  print the bound address (a default export cannot learn it, and `elide serve --port` does not apply). Tests import
+  `src/app.ts` directly. `src/stats.ts` loads `src/analytics.py` with a dynamic `import()`: Elide 1.6.4 parses
   a `.py` imported statically from a non-entry `.ts` module as JavaScript.
 - `src/analytics.py` uses only the standard library and reads record fields through `_get`, so it runs under plain
   CPython too (`python3 -m unittest discover -s tests`).

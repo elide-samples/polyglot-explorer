@@ -1,18 +1,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-// Importing the entry module loads the full catalog; requests go straight to its fetch handler.
-const server = (await import("../src/server.ts")).default;
+// Importing the handler loads the full catalog; requests go straight to it, with no server bound.
+const { handle } = await import("../src/app.ts");
 
 async function call(method: string, path: string, body?: unknown) {
   const init: RequestInit = { method };
   if (body !== undefined) init.body = typeof body === "string" ? body : JSON.stringify(body);
-  const response = await server.fetch(new Request(`http://localhost${path}`, init));
+  const response = await handle(new Request(`http://localhost${path}`, init));
   const type = response.headers.get("content-type") ?? "";
   return { status: response.status, type, json: type.includes("json") ? await response.json() : undefined };
 }
 
-describe("server", () => {
+describe("app", () => {
   it("describes fields", async () => {
     const { status, json } = await call("GET", "/api/fields");
     assert.equal(status, 200);

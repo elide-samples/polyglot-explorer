@@ -1,7 +1,7 @@
 ## `quakecel`
 
 [![Made with Elide](https://img.shields.io/badge/made%20with-elide.dev-8b5cf6)](https://elide.dev)
-[![CI](https://github.com/elide-samples/quakecel/actions/workflows/on.push.yml/badge.svg)](https://github.com/elide-samples/quakecel/actions/workflows/on.push.yml)
+[![CI](https://github.com/elide-samples/polyglot-explorer/actions/workflows/on.push.yml/badge.svg)](https://github.com/elide-samples/polyglot-explorer/actions/workflows/on.push.yml)
 [![Elide 1.6.4](https://img.shields.io/badge/Elide-1.6.4-8b5cf6)](mise.toml)
 [![TypeScript + Python](https://img.shields.io/badge/languages-TypeScript%20%2B%20Python%203.13-3178c6)](src)
 [![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue)](#license)
@@ -10,26 +10,37 @@ Explore a year of earthquakes with filters you type as [CEL](https://cel.dev) ex
 Python. A TypeScript server and a Python module share one [Elide](https://elide.dev) process, and the project has
 no dependencies to install.
 
-- **CSV in, SQLite behind:** `elide:csv` streams the 29,000-event USGS catalog in batches into an in-memory
+- 🗄️ **CSV in, SQLite behind:** `elide:csv` streams the 29,000-event USGS catalog in batches into an in-memory
   `elide:sqlite` database at startup.
-- **Filters in CEL:** `elide:cel` compiles each filter once, type-checks it before it runs, and evaluates it against
+- 🔎 **Filters in CEL:** `elide:cel` compiles each filter once, type-checks it before it runs, and evaluates it against
   every event. CEL has no side effects and evaluation is bounded, which makes it a safe language for user-written
   rules.
-- **Statistics in Python:** the server imports `src/analytics.py` directly. Python reads the JavaScript event
+- 🐍 **Statistics in Python:** the server imports `src/analytics.py` directly. Python reads the JavaScript event
   objects in place and fits the Gutenberg–Richter magnitude–frequency law with `statistics.linear_regression`.
-- **Saved alerts in YAML:** `data/alerts.yaml`, read with `elide:yaml`, holds named CEL rules that are counted
+- 🚨 **Saved alerts in YAML:** `data/alerts.yaml`, read with `elide:yaml`, holds named CEL rules that are counted
   within the current filter.
-- **One coverage report:** `elide test --coverage` covers the TypeScript and the Python it calls.
+- 🧪 **One coverage report:** `elide test --coverage` covers the TypeScript and the Python it calls.
 
 | What | Elide feature |
 | --- | --- |
-| HTTP server, routing, static files | `export default { fetch }`, `URLPattern`, `node:fs/promises` |
+| HTTP server, routing, static files | `Elide.serve`, `URLPattern`, `node:fs/promises` |
 | CSV parsing with typed columns | `elide:csv` (TruffleData) |
 | Embedded database | `elide:sqlite` |
 | User-supplied filters and rules | `elide:cel` (TruffleCEL) |
 | Config | `elide:yaml` |
 | Statistics | Python 3.13 standard library, imported from TypeScript with `--interop` |
 | Tests | `elide test` (`node:test`), `elide python -m unittest` |
+
+### 📸 Screenshots
+
+The whole 2025 catalog, with Python's Gutenberg–Richter fit and the saved alerts:
+
+![QuakeCEL showing all 29,323 events](docs/screenshots/overview.png)
+
+M4.5+ events in Japan sorted by magnitude, in dark mode. Filters are kept in the URL, so this view is
+`/?filter=quake.region == 'Japan' && quake.mag >= 4.5&sort=mag`:
+
+![QuakeCEL filtered to M4.5+ events in Japan](docs/screenshots/filtered.png)
 
 ### Run it
 
@@ -39,12 +50,13 @@ Install Elide (see [elide.help](https://elide.help)), or use [mise](https://mise
 ```bash
 mise install
 elide setup python
-elide run start          # http://localhost:8080; PORT=8123 elide run start for another port
+elide run start          # http://127.0.0.1:8080
 ```
 
-`start` runs `elide --interop serve --port=${PORT:-8080} src/server.ts`, which shows live request statistics in the
-terminal. `--interop` lets JavaScript import Python and has no manifest setting. `elide serve` needs the entry file:
-without one it serves the current directory as static files.
+`start` runs `elide --interop serve src/server.ts`, which shows live request statistics in the terminal. `--interop`
+lets JavaScript import Python and has no manifest setting. The server prints the address it bound; set `PORT` and
+`HOST` to change it, e.g. `PORT=8123 elide run start`, or `HOST=0.0.0.0` to accept connections from other machines.
+`elide serve --port` does not apply: the app starts its server with `Elide.serve` so it can report the address.
 
 To run with read access limited to the project's own files (Elide's sandbox):
 

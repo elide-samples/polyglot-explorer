@@ -90,7 +90,7 @@ function map(svg, rows) {
 
 function cards(stats, query, timing) {
   const items = [
-    ["Matches", `${query.count.toLocaleString()} / ${query.total.toLocaleString()}`],
+    [`Matches of ${query.total.toLocaleString()}`, query.count.toLocaleString()],
     ["Median magnitude", stats.mag ? stats.mag.quartiles[1] : "–"],
     ["Largest", stats.mag ? `M${stats.mag.max}` : "–"],
     ["Median depth", stats.depth ? `${stats.depth.median} km` : "–"],
@@ -133,6 +133,12 @@ let generation = 0;
 async function run() {
   const mine = ++generation;
   const body = { filter: $("filter").value, sort: $("sort").value, limit: 200 };
+  const url = new URL(location.href);
+  for (const key of ["filter", "sort"]) {
+    if (body[key] && !(key === "sort" && body[key] === "time")) url.searchParams.set(key, body[key]);
+    else url.searchParams.delete(key);
+  }
+  history.replaceState(null, "", url);
   try {
     const [query, stats, alertCounts] = await Promise.all([
       post("/api/query", body),
@@ -182,4 +188,7 @@ const fields = await (await fetch("/api/fields")).json();
 $("fields").replaceChildren(
   ...Object.entries(fields.fields).flatMap(([name, type]) => [html("dt", `quake.${name}`), html("dd", type)]),
 );
+const params = new URLSearchParams(location.search);
+$("filter").value = params.get("filter") ?? "";
+if (["time", "mag", "depth"].includes(params.get("sort"))) $("sort").value = params.get("sort");
 run();
