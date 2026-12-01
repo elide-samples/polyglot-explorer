@@ -1,0 +1,19 @@
+# Saved CEL rules. Each is checked against the events matching the current filter.
+- name: Major
+  description: Magnitude 7 or more
+  rule: quake.mag >= 7.0
+- name: Shallow and strong
+  description: M5.5+ shallower than 30 km, where shaking at the surface is strongest
+  rule: quake.mag >= 5.5 && quake.depth < 30.0
+- name: Deep focus
+  description: Deeper than 300 km
+  rule: quake.depth > 300.0
+- name: Ring of Fire hot spots
+  description: Alaska, Japan, Chile and Indonesia
+  rule: quake.region in ['Alaska', 'Japan', 'Chile', 'Indonesia']
+- name: Not an earthquake
+  description: Mining blasts, explosions, landslides and other events
+  rule: quake.type != 'earthquake'
+- name: Second half of 2025
+  description: Dates compare as YYYY-MM-DD strings
+  rule: quake.date >= '2025-07-01'

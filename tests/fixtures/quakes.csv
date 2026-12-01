@@ -1,0 +1,60 @@
+time,latitude,longitude,depth,mag,magType,place,type,id
+2025-01-01T00:13:22.650Z,12.7441,143.6244,35,4.2,mb,"127 km WSW of Merizo Village, Guam",earthquake,us6000pjr6
+2025-01-07T01:43:49.062Z,28.3885,87.2633,10,4.9,mb,Southern Tibetan Plateau,earthquake,us6000piav
+2025-01-13T12:54:37.585Z,-2.8165,139.6574,51.782,5,mb,"111 km WSW of Abepura, Indonesia",earthquake,us6000pjp8
+2025-01-20T16:56:56.940Z,23.1837,120.4274,10,4.6,mb,"7 km NNW of Yujing, Taiwan",earthquake,us7000pa2g
+2025-01-28T00:19:39.053Z,59.2149,-135.5408,5.6,3,ml,"5 km WSW of Haines, Alaska",earthquake,ak0251ab5vi0
+2025-02-03T22:58:25.057Z,39.3773,-81.3893,10,2.8,mb_lg,"0 km NE of Reno, Ohio",earthquake,us7000pb4c
+2025-02-09T02:17:06.751Z,-16.2998,-73.9945,35,4.6,mb,"41 km WSW of Atico, Peru",earthquake,us7000pcec
+2025-02-15T13:33:33.340Z,52.2563,-170.4079,35,3.1,ml,"129 km SW of Nikolski, Alaska",earthquake,us6000py05
+2025-02-22T13:07:36.557Z,40.9833,143.1045,51.787,4.6,mb,"128 km S of Honchō, Japan",earthquake,us7000pfg9
+2025-03-01T19:12:54.640Z,34.4336667,-120.0555,4.37,2.81,ml,"18 km W of Isla Vista, CA",earthquake,ci41069504
+2025-03-09T04:24:23.513Z,28.7208,130.0465,35,5,mww,"52 km NE of Tatsugō, Japan",earthquake,us6000pxrf
+2025-03-17T02:50:30.572Z,-36.9381,177.5396,167.508,4.5,mb,"99 km NW of Hicks Bay, New Zealand",earthquake,us6000pz95
+2025-03-22T07:30:44.290Z,18.962,-64.5645,24,3.51,md,"73 km NNE of Cruz Bay, U.S. Virgin Islands",earthquake,pr2025081001
+2025-03-29T10:08:14.911Z,5.6467,95.6769,132.458,4.5,mb,"39 km ENE of Banda Aceh, Indonesia",earthquake,us7000pnl1
+2025-04-04T22:19:36.419Z,-6.1096,151.4702,10,4.5,mb,"159 km ESE of Kimbe, Papua New Guinea",earthquake,us6000q67m
+2025-04-10T23:42:07.885Z,43.5637,-105.3664,0,2.5,ml,"23 km SSE of Wright, Wyoming",mining explosion,us7000putc
+2025-04-18T07:58:42.980Z,-6.1636,151.4077,10,4.9,mb,"156 km ESE of Kimbe, Papua New Guinea",earthquake,us6000q6zk
+2025-04-26T12:21:32.745Z,-6.1175,151.8793,10,4,mb,"200 km SSW of Kokopo, Papua New Guinea",earthquake,us7000pyv6
+2025-05-03T03:17:06.129Z,-57.0493,-68.3896,10,4.3,mb,"249 km S of Ushuaia, Argentina",earthquake,us7000pwtp
+2025-05-10T12:12:53.089Z,-2.5964,-79.706,10,4.4,mwr,"12 km NW of Naranjal, Ecuador",earthquake,us7000pyez
+2025-05-18T18:20:21.350Z,-34.7762,-71.6909,44.336,3.9,mwr,"33 km WSW of Santa Cruz, Chile",earthquake,us7000q01w
+2025-05-27T03:00:21.098Z,12.9499,145.3657,10,4.5,mb,"75 km ESE of Inarajan Village, Guam",earthquake,us6000qjny
+2025-06-03T06:47:54.231Z,-19.3975,-175.6266,249.435,4.4,mb,"141 km WNW of Pangai, Tonga",earthquake,us6000qhkz
+2025-06-10T18:43:30.094Z,31.667,-104.311,6.51,2.7,ml,"56 km S of Whites City, New Mexico",earthquake,tx2025lhum
+2025-06-19T04:33:10.890Z,-21.2285,-68.7168,117.126,4.2,mb,"48 km W of Ollagüe, Chile",earthquake,us6000ql67
+2025-06-25T14:50:28.946Z,31.709,-104.166,6.7023,2.6,ml,"53 km W of Mentone, Texas",earthquake,tx2025mkjpjq
+2025-07-02T19:02:00.268Z,51.4461,-177.8058,10,2.8,ml,"94 km WSW of Adak, Alaska",earthquake,us7000qbge
+2025-07-10T10:23:13.077Z,51.6721,178.8846,91.052,2.8,ml,"Rat Islands, Aleutian Islands, Alaska",earthquake,us7000qdk4
+2025-07-16T21:56:37.808Z,54.3775,-160.4915,11.574,2.9,ml,"106 km S of Sand Point, Alaska",earthquake,us7000qdm8
+2025-07-18T14:20:04.360Z,14.6649,56.4839,10,4.3,mb,Owen Fracture Zone region,earthquake,us6000qwma
+2025-07-21T04:50:28.587Z,0.0302,123.2062,159.926,4.9,mb,"58 km SSE of Gorontalo, Indonesia",earthquake,us7000qe70
+2025-07-25T00:13:09.709Z,-25.7683,-176.8847,77.33,4.3,mb,south of the Fiji Islands,earthquake,us6000qyx8
+2025-07-29T23:54:58.717Z,50.8049,158.7836,10,5.7,mb,"177 km ESE of Ozernovskiy, Russia",earthquake,us6000r0pw
+2025-07-30T14:52:31.699Z,50.8439,159.4199,10,4.9,mb,"216 km ESE of Ozernovskiy, Russia",earthquake,us6000r1ah
+2025-07-31T21:03:27.041Z,51.2231,158.3175,35,4.9,mb,"130 km ESE of Ozernovskiy, Russia",earthquake,us6000qx3a
+2025-08-03T03:28:21.000Z,52.5279,158.9657,67.462,4.3,mb,"58 km SE of Vilyuchinsk, Russia",earthquake,us7000qr1u
+2025-08-06T15:39:33.980Z,17.968833333333,-66.878666666667,15.25,2.72,md,"1 km SE of Maria Antonia, Puerto Rico",earthquake,pr71491758
+2025-08-11T05:07:02.786Z,49.8145,158.3596,10,4.3,mb,"185 km ESE of Severo-Kuril’sk, Russia",earthquake,us7000qu3d
+2025-08-16T17:35:08.116Z,37.1337,71.4437,113.609,4.7,mb,"40 km SSW of Khorugh, Tajikistan",earthquake,us6000r1m2
+2025-08-23T07:16:52.212Z,51.563,179.8947,67.744,2.6,ml,"242 km W of Adak, Alaska",earthquake,us6000rk2m
+2025-08-30T21:04:05.215Z,22.7171,143.8805,35,4.4,mb,"Volcano Islands, Japan region",earthquake,us6000rckh
+2025-09-04T19:54:26.248Z,52.1859,-169.4297,35,5.2,mww,"92 km SSW of Nikolski, Alaska",earthquake,us7000qtwh
+2025-09-11T04:15:57.702Z,8.1028,-38.3825,10,4.5,mb,central Mid-Atlantic Ridge,earthquake,us6000reja
+2025-09-18T20:30:49.233Z,53.2472,160.6744,35,4.7,mb,"138 km E of Petropavlovsk-Kamchatsky, Russia",earthquake,us7000qx3x
+2025-09-23T17:26:32.368Z,51.5085,159.3931,35,4.6,mb,"172 km SSE of Vilyuchinsk, Russia",earthquake,us6000rcdb
+2025-10-01T13:49:49.750Z,-7.322,128.3436,146.835,5.6,mww,"199 km NE of Lospalos, Timor Leste",earthquake,us6000rdz7
+2025-10-08T09:46:19.390Z,36.574333190918,-121.19866943359,7.0900001525879,3.19,ml,"7 km NW of Pinnacles, CA",earthquake,nc75246446
+2025-10-14T23:32:46.204Z,9.9979,126.0615,64.488,4.4,mb,"3 km SE of Santa Monica, Philippines",earthquake,us6000rlgg
+2025-10-23T21:02:19.698Z,7.4678,127.198,9.23,4.2,mb,"67 km E of Baculin, Philippines",earthquake,us6000rn0e
+2025-11-01T06:05:35.471Z,59.6779,-150.3491,22.8,2.5,ml,"39 km ESE of Fox River, Alaska",earthquake,ak025e0iilkb
+2025-11-08T22:34:34.097Z,39.2627,143.8722,35,4.9,mb,"167 km E of Yamada, Japan",earthquake,us7000re6u
+2025-11-16T07:16:53.434Z,-5.7781,153.7053,17.876,4.3,mb,"205 km WNW of Panguna, Papua New Guinea",earthquake,us7000rfk7
+2025-11-24T10:22:42.112Z,12.8458,144.1042,127.623,4.3,mb,"76 km SW of Merizo Village, Guam",earthquake,us6000ru6n
+2025-12-02T00:22:37.747Z,-10.0596,66.794,10,4.6,mb,Mid-Indian Ridge,earthquake,us6000rvrw
+2025-12-07T05:01:52.051Z,60.5542,-139.6333,5,2.7,ml,"112 km N of Yakutat, Alaska",earthquake,us6000ru1c
+2025-12-08T21:52:41.325Z,40.9761,143.1504,19,6.6,mww,"129 km S of Honchō, Japan",earthquake,us6000rtie
+2025-12-13T20:09:41.623Z,0.1486,121.9721,199.306,4.7,mb,"128 km WSW of Gorontalo, Indonesia",earthquake,us6000rupw
+2025-12-20T07:31:40.449Z,-30.9679,-179.3514,199.19,4.6,mb,Kermadec Islands region,earthquake,us6000rwg6
+2025-12-27T02:24:29.857Z,64.783,-149.034,0.8,2.8,ml,"20 km NNE of Four Mile Road, Alaska",earthquake,ak2025zlafiz

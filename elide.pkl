@@ -1,5 +1,17 @@
 amends "elide:project.pkl"
 
-name = "some-sample"
-description = "A sample project"
+name = "polyglot-explorer"
+description = "Explore earthquake data with CEL filters and Python statistics in one Elide process"
 
+entrypoint { "src/server.ts" }
+
+scripts {
+  // --interop lets the TypeScript server import src/analytics.py; it has no manifest setting.
+  ["start"] = "elide --interop serve --port=${PORT:-8080} src/server.ts"
+  ["fetch-data"] = "elide run scripts/fetch-data.ts"
+  ["test-py"] = "elide python -m unittest discover -s tests"
+}
+
+coverage {
+  js { paths { "src" } }
+}

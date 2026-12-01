@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Polyglot Explorer</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Polyglot Explorer</h1>
+      <p>
+        USGS earthquakes, M2.5+, 2025. Data streams in through <code>elide:csv</code> to <code>elide:sqlite</code>,
+        filters run as CEL through <code>elide:cel</code>, and statistics run in Python, all in one Elide process.
+      </p>
+    </header>
+
+    <main>
+      <section class="filter">
+        <label for="filter">CEL filter over <code>quake</code></label>
+        <textarea id="filter" rows="2" spellcheck="false" placeholder="quake.mag >= 5.0 && quake.depth < 70.0"></textarea>
+        <div class="examples" id="examples"></div>
+        <div class="controls">
+          <label>Sort <select id="sort">
+            <option value="time">newest</option>
+            <option value="mag">magnitude</option>
+            <option value="depth">depth</option>
+          </select></label>
+          <span id="status" role="status"></span>
+        </div>
+        <p id="error" class="error" hidden></p>
+        <details>
+          <summary>Fields</summary>
+          <dl id="fields"></dl>
+        </details>
+      </section>
+
+      <section class="cards" id="cards"></section>
+
+      <section class="charts">
+        <figure>
+          <figcaption>Magnitude histogram (Python <code>Counter</code>)</figcaption>
+          <svg id="histogram" viewBox="0 0 400 200" role="img" aria-label="Magnitude histogram"></svg>
+        </figure>
+        <figure>
+          <figcaption>Gutenberg–Richter fit (Python <code>statistics.linear_regression</code>)</figcaption>
+          <svg id="gr" viewBox="0 0 400 200" role="img" aria-label="Gutenberg-Richter plot"></svg>
+        </figure>
+        <figure class="wide">
+          <figcaption>Locations of the first 200 matches</figcaption>
+          <svg id="map" viewBox="0 0 720 360" role="img" aria-label="Map of matching events"></svg>
+        </figure>
+      </section>
+
+      <section class="side">
+        <h2>Alerts <small>saved CEL rules from <code>data/alerts.yaml</code></small></h2>
+        <ul id="alerts"></ul>
+        <h2>Top regions</h2>
+        <ol id="regions"></ol>
+      </section>
+
+      <section class="table">
+        <h2>Matches</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th>Date</th><th>Mag</th><th>Depth (km)</th><th>Place</th><th>Type</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

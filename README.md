@@ -1,17 +1,107 @@
-## `some-sample`
+## `polyglot-explorer`
 
-This is a sample codebase demonstrating features in the [Elide runtime](https://elide.dev).
+Explore a year of earthquakes with filters you type as [CEL](https://cel.dev) expressions and statistics computed in
+Python. A TypeScript server and a Python module share one [Elide](https://elide.dev) process, and the project has
+no dependencies to install.
+
+- **CSV in, SQLite behind:** `elide:csv` streams the 29,000-event USGS catalog in batches into an in-memory
+  `elide:sqlite` database at startup.
+- **Filters in CEL:** `elide:cel` compiles each filter once, type-checks it before it runs, and evaluates it against
+  every event. CEL has no side effects and evaluation is bounded, which makes it a safe language for user-written
+  rules.
+- **Statistics in Python:** the server imports `src/analytics.py` directly. Python reads the JavaScript event
+  objects in place and fits the Gutenberg–Richter magnitude–frequency law with `statistics.linear_regression`.
+- **Saved alerts in YAML:** `data/alerts.yaml`, read with `elide:yaml`, holds named CEL rules that are counted
+  within the current filter.
+- **One coverage report:** `elide test --coverage` covers the TypeScript and the Python it calls.
+
+| What | Elide feature |
+| --- | --- |
+| HTTP server, routing, static files | `export default { fetch }`, `URLPattern`, `node:fs/promises` |
+| CSV parsing with typed columns | `elide:csv` (TruffleData) |
+| Embedded database | `elide:sqlite` |
+| User-supplied filters and rules | `elide:cel` (TruffleCEL) |
+| Config | `elide:yaml` |
+| Statistics | Python 3.13 standard library, imported from TypeScript with `--interop` |
+| Tests | `elide test` (`node:test`), `elide python -m unittest` |
 
 ### Run it
 
 Install Elide (see [elide.help](https://elide.help)), or use [mise](https://mise.jdx.dev) with the pinned version in
-`mise.toml`:
+`mise.toml`. Then add the Python component:
 
 ```bash
 mise install
-elide build
-elide test
+elide setup python
+elide run start          # http://localhost:8080; PORT=8123 elide run start for another port
 ```
+
+`start` runs `elide --interop serve --port=${PORT:-8080} src/server.ts`, which shows live request statistics in the
+terminal. `--interop` lets JavaScript import Python and has no manifest setting. `elide serve` needs the entry file:
+without one it serves the current directory as static files.
+
+To run with read access limited to the project's own files (Elide's sandbox):
+
+```bash
+elide --interop --allow-read=./data,./public,./src run src/server.ts
+```
+
+Leave out `./data` and startup fails with `EACCES` on the CSV.
+
+### Filters
+
+Each event is `quake`, with these fields:
+
+| Field | Type |
+| --- | --- |
+| `mag`, `depth` (km), `lat`, `lon` | `double` |
+| `date` | `string`, `YYYY-MM-DD` (UTC) |
+| `time` | `int`, epoch milliseconds |
+| `region`, `place`, `type`, `magType`, `id` | `string` |
+
+Some filters to try:
+
+```cel
+quake.mag >= 6.0
+quake.mag >= 5.0 && quake.depth < 70.0
+quake.region == 'Japan'
+quake.region in ['Alaska', 'CA'] && quake.mag > 4.0
+quake.place.contains('Volcano')
+quake.date >= '2025-07-29' && quake.date <= '2025-08-05'
+quake.type != 'earthquake'
+quake.lat < 0.0 && double(quake.mag) * 10.0 > 55.0
+```
+
+CEL sees whole-number values such as a magnitude of `5` as `int`. Comparisons mix `int` and `double` freely, but
+arithmetic does not, so wrap a field in `double()` before doing arithmetic on it.
+
+### Test
+
+```bash
+elide test --coverage    # TypeScript tests, which also exercise the Python module
+elide run test-py        # Python unittest suite; also runs under plain python3
+```
+
+### Data
+
+`data/earthquakes.csv` holds every M2.5+ event in the [USGS earthquake catalog](https://earthquake.usgs.gov/) for
+2025. The catalog is public domain. Refresh it, or fetch another year, with:
+
+```bash
+elide run fetch-data            # 2025
+elide run scripts/fetch-data.ts 2024
+```
+
+### API
+
+| Route | Body | Returns |
+| --- | --- | --- |
+| `GET /api/fields` | | Field types, value ranges, event types |
+| `POST /api/query` | `{ filter, sort?, limit? }` | Match count, CEL time, first `limit` (≤ 200) events |
+| `POST /api/stats` | `{ filter }` | Python summary: quartiles, histogram, Gutenberg–Richter fit, top regions |
+| `POST /api/alerts` | `{ filter }` | Each saved alert with its count among matching events |
+
+An invalid filter returns `400` with the CEL diagnostic.
 
 ### Issues
 
