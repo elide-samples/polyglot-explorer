@@ -1,0 +1,5 @@
+amends "elide:project.pkl"
+
+name = "some-sample"
+description = "A sample project"
+

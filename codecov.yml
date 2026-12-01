@@ -1,0 +1,25 @@
+# Codecov settings. Uploads are off until the repository variable
+# `CODECOV_ENABLED` is set to `true` (see `.github/workflows/job.build.yml`).
+codecov:
+  require_ci_to_pass: true
+  notify:
+    wait_for_ci: true
+
+coverage:
+  precision: 2
+  round: down
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: "reach,diff,flags,files,footer"
+  behavior: default
+  require_changes: false
+
+github_checks:
+  annotations: true

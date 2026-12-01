@@ -1,0 +1,17 @@
+name: PR
+on: pull_request
+concurrency:
+  group: pr-${{ github.event.number }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build
+    permissions:
+      contents: read
+      id-token: write # Authenticate report uploads to Codecov.
+    uses: ./.github/workflows/job.build.yml
+    with:
+      # Codecov is off by default; set the repository variable `CODECOV_ENABLED` to `true` to turn it on.
+      codecov: ${{ vars.CODECOV_ENABLED == 'true' }}
